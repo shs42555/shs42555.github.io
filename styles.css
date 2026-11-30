@@ -88,7 +88,6 @@ img,svg {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:24px;
 }
 
 .brand {
@@ -115,7 +114,6 @@ img,svg {
 
 .nav-links {
   display:flex;
-  gap:29px;
   align-items:center;
 }
 
@@ -257,7 +255,6 @@ a:hover .arrow {
   margin-top:14px;
   font-size:12px;
   color:var(--muted);
-  letter-spacing:.1em;
   text-transform:uppercase;
 }
 
@@ -300,7 +297,6 @@ a:hover .arrow {
   margin:0 0 25px;
   font-size:12px;
   text-transform:uppercase;
-  letter-spacing:.13em;
   font-weight:500;
 }
 
@@ -388,13 +384,11 @@ a:hover .arrow {
 }
 
 .education-label {
-  white-space:nowrap;
   color:var(--accent);
   padding:4px 10px;
   border:1px solid var(--line);
   font-size:12px;
   text-transform:uppercase;
-  letter-spacing:.08em;
   margin-top:2px;
 }
 
@@ -442,9 +436,7 @@ a:hover .arrow {
 }
 
 .interest-category {
-  color:var(--muted);
   text-transform:uppercase;
-  letter-spacing:.12em;
   font-size:12px;
   margin:0 0 9px;
 }
@@ -457,20 +449,11 @@ a:hover .arrow {
 
 .interest-copy p {
   color:var(--muted);
-  font-size:13px;
   line-height:1.9;
   margin:0;
 }
 
-.interest-copy .interest-note {
-  margin-top:13px;
-  font-size:12px;
-  color:var(--accent);
-  letter-spacing:.01em;
-}
-
 .interest-icon {
-  color:var(--accent);
   margin-top:4px;
   width:42px;
   height:42px;
@@ -588,14 +571,10 @@ a:hover .arrow {
 }
 
 @media(max-width:700px) {
-  html {
-    scroll-padding-top:100px;
-  }
   .wrap {
     padding-inline:24px;
   }
   .header-inner {
-    min-height:72px;
     flex-wrap:wrap;
     gap:0;
   }
@@ -607,14 +586,9 @@ a:hover .arrow {
     height:30px;
     font-size:16px;
   }
-  .menu-toggle {
-    display:block;
-    font-size:12px;
-    min-height:36px;
-  }
+
   .nav-links {
     width:100%;
-    gap:0;
     padding-bottom:15px;
     justify-content:space-between;
   }
@@ -628,30 +602,16 @@ a:hover .arrow {
     font-size:12px;
     padding-block:10px;
   }
-  .hero {
-    padding-top:30px;
-    padding-bottom:24px;
-  }
-  .eyebrow {
-    font-size:12px;
-    letter-spacing:.13em;
-  }
+
   .hero-grid {
     grid-template-columns:1fr;
-    gap:28px;
-    margin-top:27px;
   }
-  .hero h1 {
-    font-size:clamp(76px,19vw,108px);
-    margin-bottom:22px;
-  }
+
   .hero-kicker {
     font-size:13px;
   }
   .hero-intro {
-    max-width:350px;
     font-size:15px;
-    margin-bottom:20px;
   }
   .hero-art {
     max-width:430px;
@@ -667,8 +627,6 @@ a:hover .arrow {
     font-size:12px;
   }
   .hero-foot {
-    margin-top:28px;
-    padding-top:18px;
     align-items:start;
     gap:16px;
     font-size:12px;
@@ -677,18 +635,9 @@ a:hover .arrow {
     white-space:nowrap;
     font-size:12px;
   }
-  .section {
-    padding-block:42px;
-  }
-  .section-label {
-    margin-bottom:19px;
-  }
-  .section h2 {
-    font-size:36px;
-  }
+
   .about-grid,.education-grid,.contact-grid {
     grid-template-columns:1fr;
-    gap:24px;
   }
   .about-copy p {
     font-size:14px;
@@ -719,7 +668,6 @@ a:hover .arrow {
   .interests-heading {
     flex-direction:column;
     align-items:start;
-    gap:17px;
     margin-bottom:28px;
   }
   .section-description {
@@ -727,8 +675,6 @@ a:hover .arrow {
   }
   .interest {
     grid-template-columns:24px 1fr 32px;
-    gap:16px;
-    padding-block:26px;
   }
   .interest-index {
     grid-column:1;
@@ -747,12 +693,7 @@ a:hover .arrow {
   .interest-copy {
     grid-column:2 / 4;
   }
-  .interest h3 {
-    font-size:27px;
-  }
-  .interest-copy p {
-    font-size:13px;
-  }
+
   .contact-link-value {
     font-size:14px;
   }
@@ -765,9 +706,7 @@ a:hover .arrow {
   .wrap {
     padding-inline:18px;
   }
-  .hero h1 {
-    font-size:72px;
-  }
+
   .education-entry {
     flex-direction:column;
   }
@@ -811,7 +750,6 @@ a:hover .arrow {
   }
 }
 
-/* Readable labels, topic accents, experience, and bilingual controls. */
 .sr-only {
   position:absolute;
   width:1px;
@@ -910,8 +848,6 @@ html[lang="ko"] .eyebrow,html[lang="ko"] .interest-category,html[lang="ko"] .sec
   .experience-overview h3 { font-size:48px; margin-top:15px; }
   .experience-details > div { padding-block:15px; }
   .footer-inner { align-items:flex-start; gap:12px; flex-wrap:wrap; }
-  html[lang="ko"] .section h2 { font-size:29px; }
-  html[lang="ko"] .interest h3 { font-size:24px; }
 }
 @media(max-width:350px) {
   .brand { gap:7px; }
@@ -926,7 +862,6 @@ html[lang="ko"] .eyebrow,html[lang="ko"] .interest-category,html[lang="ko"] .sec
   .experience-card { break-inside:avoid; background:white; }
 }
 
-/* Korean uses its own copy rhythm rather than English line breaks. */
 html[lang="ko"] { --sans:'Malgun Gothic','Apple SD Gothic Neo','Segoe UI',sans-serif; }
 html[lang="ko"] body { letter-spacing:-.015em; }
 html[lang="ko"] .hero h1 .ko-name { font-family:var(--sans); font-size:.79em; font-weight:600; line-height:1.2; letter-spacing:-.055em; }

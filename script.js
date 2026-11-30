@@ -1,7 +1,5 @@
 'use strict';
 
-// English is rendered in the HTML, so content and navigation work without JS.
-// Korean translations are fixed local strings; no remote translation is used.
 const korean = {
   skip: '본문으로 건너뛰기', brand: '서한수, 맨 위로', nav: '주 메뉴', language: '표시 언어 선택',
   'nav.about': '소개', 'nav.education': '학업', 'nav.interests': '관심사', 'nav.experience': '경험', 'nav.contact': '연락처',
@@ -71,7 +69,6 @@ function closeMenu() {
 function setLanguage(language, persist = false) {
   currentLanguage = language === 'ko' ? 'ko' : 'en';
   translatedContent.forEach(({node, key, english}) => {
-    // All HTML here is authored in this source file, never visitor input.
     node.innerHTML = currentLanguage === 'ko' ? (korean[key] ?? english) : english;
   });
   translatedAttributes.forEach(({node, key, attr, english}) => {
