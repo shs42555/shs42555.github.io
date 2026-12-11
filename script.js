@@ -114,6 +114,9 @@ function updateActiveSection() {
   const cutoff = (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 85) + 90;
   let active = null;
   sections.forEach(section => { if (section.getBoundingClientRect().top <= cutoff) active = section.id; });
+  // The last section is too short to reach the cutoff, so mark it once the page is scrolled to the bottom.
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (atBottom && sections.length) active = sections[sections.length - 1].id;
   navigation.querySelectorAll('a').forEach(link => {
     if (active && link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
