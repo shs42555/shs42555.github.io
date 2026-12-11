@@ -6,7 +6,7 @@ const korean = {
   'hero.eyebrow': '관심사와 경험을 기록하는 공간', 'hero.hello': '안녕하세요.', 'hero.name': '<span class="ko-name">서한수</span>',
   'hero.intro': '<strong>성균관대학교 지능형소프트웨어학과 재학 중</strong><span class="copy-paragraph">기술과 비즈니스를 잇는 방법을 고민합니다.</span>',
   'hero.explore': '관심사 살펴보기', 'hero.experience': '활동 경험 보기',
-  'hero.diagram': '인공지능, 제품, 음악, 재무에 대한 관심사를 연결한 네 개의 원.',
+  'hero.diagram': 'HS를 중심으로 인공지능, 아이디어, 리듬, 가치라고 적힌 네 원이 연결된 관심사 그림.',
   'hero.caption': '서로 다른 관심사, 하나로 이어지는 호기심', 'hero.school': 'AI · 제품 기획 · 음악 · 회계와 재무', 'hero.scroll': '저를 조금 더 소개합니다',
   'about.title': '기술과 비즈니스를<br><em>함께 봅니다.</em>',
   'about.body': '인공지능과 소프트웨어 개발에 관심이 있습니다.<span class="copy-paragraph">기술을 배우는 데서 그치지 않고, 실제로 쓰이는 제품과 서비스로 발전시키는 과정을 알아가고 싶습니다.</span>',
@@ -40,7 +40,7 @@ const korean = {
   'council.work': '외부 기관과 기업에 연락해 제휴·협찬을 논의했습니다.<span class="copy-paragraph">파트너와 학생회 사이에서 요청 사항과 일정, 전달 내용을 조율했습니다.</span>',
   'council.takeaway': '공식적인 소통과 협상, 일정 조율 역량을 키웠습니다.',
   'council.keywords': '<li>대외협력</li><li>제휴</li><li>협찬</li><li>소통과 조율</li>',
-  'contact.title': '편하게 <em>연락 주세요.</em>', 'contact.body': '기술과 제품, 음악 등 서로의 관심사를 이야기해요.', 'contact.email': '이메일',
+  'contact.title': '편하게 <em>연락 주세요.</em>', 'contact.body': '기술과 제품, 음악 등 서로의 관심사를 이야기해요.', 'contact.email': '이메일', 'contact.copy': '이메일 복사',
   'contact.github': 'GitHub의 shs42555 프로필 (새 탭에서 열림)', top: '맨 위로'
 };
 
@@ -54,6 +54,9 @@ const metaNodes = [...document.querySelectorAll('meta[name="description"], meta[
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-navigation');
 const languageButtons = [...document.querySelectorAll('[data-language]')];
+const interestDiagram = document.querySelector('.hero-art img');
+const emailCopyButton = document.querySelector('#copy-email');
+const emailCopyStatus = document.querySelector('#email-copy-status');
 let currentLanguage = 'en';
 
 function menuLabel(isOpen) {
@@ -74,6 +77,8 @@ function setLanguage(language, persist = false) {
   translatedAttributes.forEach(({node, key, attr, english}) => {
     node.setAttribute(attr, currentLanguage === 'ko' ? (korean[key] ?? english) : english);
   });
+  interestDiagram?.setAttribute('src', currentLanguage === 'ko' ? 'assets/connections-ko.svg' : 'assets/connections.svg?v=2');
+  if (emailCopyStatus) emailCopyStatus.textContent = '';
   document.documentElement.lang = currentLanguage;
   document.title = currentLanguage === 'ko' ? '서한수 — 관심사와 경험' : englishTitle;
   metaNodes.forEach(({node, english}) => {
@@ -100,6 +105,18 @@ menuButton?.addEventListener('click', () => {
 });
 navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language, true)));
+emailCopyButton?.addEventListener('click', async () => {
+  const address = document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.slice(7);
+  try {
+    if (!address || !navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(address);
+    emailCopyStatus.textContent = currentLanguage === 'ko' ? '이메일을 복사했습니다.' : 'Email copied.';
+  } catch {
+    emailCopyStatus.textContent = currentLanguage === 'ko'
+      ? '자동 복사가 되지 않습니다. 위 이메일 주소를 선택해 복사해 주세요.'
+      : 'Could not copy automatically. Select the email address above and copy it.';
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
     closeMenu();
@@ -135,3 +152,4 @@ try { savedLanguage = localStorage.getItem('hansoo-homepage-language') || 'en'; 
 setLanguage(savedLanguage);
 document.documentElement.classList.add('js');
 document.querySelector('.language-switch')?.removeAttribute('hidden');
+document.querySelector('.email-copy')?.removeAttribute('hidden');

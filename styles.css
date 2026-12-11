@@ -80,7 +80,7 @@ img,svg {
   top:0;
   z-index:20;
   border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.97);
+  background:var(--paper);
 }
 
 .header-inner {
@@ -495,6 +495,30 @@ a:hover .arrow {
 .contact-links a:first-child {
   border-top:1px solid var(--line);
 }
+
+.email-copy {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 12px;
+  padding-block:10px;
+}
+
+.email-copy[hidden] { display:none; }
+
+.copy-email {
+  min-height:44px;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.copy-email:hover { border-color:var(--ink); }
+.copy-status { flex:1 1 140px; color:var(--muted); font-size:12px; line-height:1.5; }
 
 .contact-link-label {
   font-size:12px;
